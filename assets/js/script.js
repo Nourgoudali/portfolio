@@ -251,3 +251,91 @@ if (modalCloseBtnProject && overlayProject) {
   modalCloseBtnProject.addEventListener("click", projectModalFunc);
   overlayProject.addEventListener("click", projectModalFunc);
 }
+
+
+// -----------------------------------
+// #2027 LIQUID GLASS UI/UX ENHANCEMENTS
+// -----------------------------------
+
+// 1. Subtle pointer-tracking specular sheen on glass surfaces
+const glassSurfaces = document.querySelectorAll(
+  ".sidebar, article, .service-item, .skills-item, .content-card"
+);
+
+const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+if (supportsHover) {
+  glassSurfaces.forEach((surface) => {
+    surface.addEventListener("pointermove", (e) => {
+      const rect = surface.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      surface.style.setProperty("--mx", `${x.toFixed(2)}%`);
+      surface.style.setProperty("--my", `${y.toFixed(2)}%`);
+    });
+  });
+}
+
+// 2. Animate skill progress bars when Resume tab becomes active
+const skillBars = document.querySelectorAll(".skill-progress-fill");
+skillBars.forEach((bar) => {
+  bar.dataset.targetWidth = bar.style.width || "0%";
+});
+
+const animateSkillBars = () => {
+  skillBars.forEach((bar) => {
+    bar.style.width = "0%";
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        bar.style.width = bar.dataset.targetWidth;
+      });
+    });
+  });
+};
+
+navigationLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    if (link.textContent.trim().toLowerCase() === "resume") {
+      animateSkillBars();
+    }
+  });
+});
+
+// 3. Close open modals with Escape key
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (modalContainer && modalContainer.classList.contains("active")) {
+    testimonialsModalFunc();
+  }
+  if (modalContainerProject && modalContainerProject.classList.contains("active")) {
+    projectModalFunc();
+  }
+});
+
+// 4. Liquid Glass Toast notification for Contact Form
+const showLiquidToast = (message) => {
+  let toast = document.querySelector(".liquid-toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.className = "liquid-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    toast.innerHTML = `<ion-icon name="checkmark-circle"></ion-icon><span></span>`;
+    document.body.appendChild(toast);
+  }
+  toast.querySelector("span").textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toast._hideTimer);
+  toast._hideTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3500);
+};
+
+if (form) {
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) return;
+    showLiquidToast("Message sent! Thank you for reaching out.");
+    form.reset();
+    formBtn.setAttribute("disabled", "");
+  });
+}
