@@ -353,6 +353,7 @@ if (form) {
 const translations = {
   en: {
     "actions.downloadCv": "Download CV",
+    "sidebar.name": "NOUR GOUDALI",
     "sidebar.title": "Full-Stack Developer / IT Technician",
     "sidebar.showContacts": "Show Contacts",
     "sidebar.email": "Email",
@@ -445,6 +446,7 @@ const translations = {
   },
   fr: {
     "actions.downloadCv": "Télécharger CV",
+    "sidebar.name": "NOUR GOUDALI",
     "sidebar.title": "Développeur Full Stack / Technicien IT",
     "sidebar.showContacts": "Afficher les contacts",
     "sidebar.email": "E-mail",
@@ -537,6 +539,7 @@ const translations = {
   },
   ar: {
     "actions.downloadCv": "تحميل السيرة الذاتية",
+    "sidebar.name": "نور كدالي",
     "sidebar.title": "مطور ويب متكامل / تقني معلوماتية",
     "sidebar.showContacts": "عرض جهات الاتصال",
     "sidebar.email": "البريد الإلكتروني",
@@ -548,7 +551,7 @@ const translations = {
     "nav.portfolio": "المشاريع",
     "nav.contact": "تواصل",
     "about.title": "نبذة عني",
-    "about.p1": "أنا نور كودالي، مطور ويب متكامل وتقني في تكنولوجيا المعلومات، أتابع حالياً دراستي في سلك الإجازة في هندسة نظم المعلومات بـ SUPMTI الرباط. أتخصص في تطوير تطبيقات الويب والهاتف القابلة للتوسع — من منصات إدارة الصيانة (GMAO) إلى البوابات الداخلية للخدمة الذاتية — باستخدام تقنيات حديثة مثل MERN وNext.js وNestJS وLaravel.",
+    "about.p1": "أنا نور كدالي، مطور ويب متكامل وتقني في تكنولوجيا المعلومات، أتابع حالياً دراستي في سلك الإجازة في هندسة نظم المعلومات بـ SUPMTI الرباط. أتخصص في تطوير تطبيقات الويب والهاتف القابلة للتوسع — من منصات إدارة الصيانة (GMAO) إلى البوابات الداخلية للخدمة الذاتية — باستخدام تقنيات حديثة مثل MERN وNext.js وNestJS وLaravel.",
     "about.p2": "إلى جانب هندسة البرمجيات، أمتلك خبرة عملية في الصيانة المعلوماتية، وإدارة الشبكات (VMS، VPN، DNS، DHCP، TCP/IP)، وأنظمة المراقبة والتتبع عبر GPS. أستمتع بحل المشكلات التقنية المعقدة وتقديم حلول موثوقة وسهلة الاستخدام من مرحلة التصميم حتى النشر.",
     "about.servicesTitle": "ماذا أفعل",
     "about.s1.title": "تطوير الويب المتكامل",
